@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Record</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Add Criminal Record</h1>
+
+        <form method="POST">
+            <input type="text" name="aadhar" placeholder="Aadhar Number" required>
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="number" name="age" placeholder="Age" required>
+
+            <select name="gender" required>
+                <option value="">Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+            <input type="text" name="crime_type" placeholder="Crime Type" required>
+            <input type="text" name="case_number" placeholder="Case Number" required>
+            <input type="text" name="police_station" placeholder="Police Station" required>
+
+            <button type="submit">Add Record</button>
+        </form>
+    </div>
+</body>
+</html>

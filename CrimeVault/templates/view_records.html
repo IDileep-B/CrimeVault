@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Records</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container wide">
+        <h1>Criminal Records</h1>
+
+        <table>
+            <tr>
+                <th>Index</th>
+                <th>Name</th>
+                <th>Aadhar</th>
+                <th>Crime</th>
+                <th>Case Number</th>
+                <th>Status</th>
+            </tr>
+            {% for record in records %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ record.name }}</td>
+                <td>{{ record.aadhar }}</td>
+                <td>{{ record.crime_type }}</td>
+                <td>{{ record.case_number }}</td>
+                <td>Stored in Blockchain</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Record</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Search Criminal Record</h1>
+
+        <form method="POST">
+            <input type="text" name="aadhar" placeholder="Enter Aadhar Number" required>
+            <button type="submit">Search</button>
+        </form>
+
+        {% if result %}
+        <div class="result-box">
+            <h2>Record Found</h2>
+            <p><strong>Name:</strong> {{ result.name }}</p>
+            <p><strong>Aadhar:</strong> {{ result.aadhar }}</p>
+            <p><strong>Crime:</strong> {{ result.crime_type }}</p>
+            <p><strong>Case Number:</strong> {{ result.case_number }}</p>
+
+            <a href="/generate_report/{{ result.aadhar }}">Generate PDF Report</a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

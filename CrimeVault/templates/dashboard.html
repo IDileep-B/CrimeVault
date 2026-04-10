@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>CrimeVault Dashboard</h1>
+
+        <p>Blockchain Status: <strong>{{ status }}</strong></p>
+
+        <a href="/add_record">Add Criminal Record</a><br><br>
+        <a href="/view_records">View Records</a><br><br>
+        <a href="/search">Search Record</a>
+    </div>
+</body>
+</html>
